@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Discipline OS</title>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <style>
+    :root {
+      --bg: #0b0b0c;
+      --surface: #141417;
+      --surface-hover: #1c1c21;
+      --border: #26262b;
+      --text: #f4f4f5;
+      --muted: #8e8e98;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.14);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --danger: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 20px 16px 80px; display: flex; justify-content: center; }
+    .container { width: 100%; max-width: 680px; }
+
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; gap: 12px; flex-wrap: wrap; }
+    .title-group h1 { font-size: 1.45rem; font-weight: 700; letter-spacing: -0.02em; }
+    .title-group p { color: var(--muted); font-size: 0.88rem; margin-top: 4px; }
+    .badge-gold { background: var(--gold-soft); color: var(--gold); border: 1px solid rgba(212, 175, 55, 0.35); padding: 4px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
+
+    .actions { display: flex; gap: 8px; }
+    button { background: var(--surface); color: var(--text); border: 1px solid var(--border); padding: 8px 14px; border-radius: 10px; font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: 0.18s; }
+    button:hover { background: var(--surface-hover); border-color: var(--gold); }
+    button.primary { background: var(--gold); color: #0b0b0c; border-color: var(--gold); }
+    button.primary:hover { opacity: 0.9; }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 24px; }
+    .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+    .stat-label { color: var(--muted); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .stat-value { font-size: 1.55rem; font-weight: 700; margin-top: 6px; color: var(--gold); }
+    .stat-value.emerald { color: var(--emerald); }
+
+    .section-title { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 22px 0 10px; display: flex; justify-content: space-between; align-items: center; }
+
+    .habit-list { display: flex; flex-direction: column; gap: 8px; }
+    .habit-item { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 13px 16px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; transition: 0.18s; }
+    .habit-item:hover { background: var(--surface-hover); }
+    .habit-item.done { border-color: rgba(16, 185, 129, 0.4); background: linear-gradient(90deg, var(--surface) 0%, rgba(16, 185, 129, 0.06) 100%); }
+    .habit-item.special { border-color: rgba(212, 175, 55, 0.45); }
+
+    .habit-left { display: flex; align-items: center; gap: 12px; }
+    .checkbox { width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; transition: 0.18s; flex-shrink: 0; }
+    .habit-item.done .checkbox { background: var(--emerald); border-color: var(--emerald); color: #0b0b0c; font-weight: 900; }
+    .habit-name { font-size: 0.94rem; font-weight: 500; }
+    .habit-item.done .habit-name { color: var(--muted); text-decoration: line-through; }
+    .habit-time { font-size: 0.76rem; color: var(--muted); background: #1d1d22; padding: 3px 8px; border-radius: 6px; }
+
+    .todo-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14
